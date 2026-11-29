@@ -1,0 +1,9 @@
+<!-- @dsCard group="Components" -->
+<h3>{{label}} · 카운트다운 링</h3>
+<div class="rings">
+<div class="ring-box"><div class="ring" style="--p:72"><b class="mono">4:12</b></div><span>다음 리뷰까지</span></div>
+<div class="ring-box"><div class="ring warn" style="--p:18"><b class="mono">1:05</b></div><span>실행 제한</span></div>
+<div class="ring-box"><div class="ring err" style="--p:0"><b class="mono">+0:40</b></div><span>제한 넘김</span></div>
+</div>
+<p>글자 사이에 넣을 때: <span class="ring sm" style="--p:40" aria-hidden="true"></span> <span class="mono">2:31</span> 뒤 리뷰 대상</p>
+<p class="t-muted">고리는 남은 몫(<code>--p</code> 100→0)만큼 남는다. 4분의 1 아래는 <code>.warn</code>, 넘기면 <code>.err</code>로 바꾸고 숫자에 <code>+</code>를 붙인다.</p>

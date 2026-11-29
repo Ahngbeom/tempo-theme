@@ -36,6 +36,8 @@ Tempo는 **토큰과 CSS 부품 클래스로 된 테마**다. React 컴포넌트
 | 갈래 시간선 | `figure.bt > svg`. 선은 `path.bt-main`(본선) `.bt-fork`(갈래) `.bt-cut`(잘린 갈래), 점은 `circle.bt-node`(갈래 점 `.bt-node.fork`), 잘린 끝은 45° 돌린 `rect.bt-end`, 지금 위치는 `circle.bt-halo` + `circle.bt-now`, 시각은 `text.t` |
 | 계기 다이얼 | `div.dials > div.dial[style="--v:0~100"]`, 상태 `.warn` `.err`. 아래 예시의 SVG를 좌표까지 그대로 쓴다(바늘 축이 `60,62`에 맞춰져 있다) |
 | 도장 배지 | `div.stamps > span.stamp > small.mono`(날짜), `.warn`(보류) `.err`(반려). 확정된 결정에만 쓴다 |
+| 카운트다운 링 | `div.rings > div.ring-box > div.ring[style="--p:0~100"] > b.mono` + `span`(이름), 상태 `.warn` `.err`. 글자 사이에는 `span.ring.sm` |
+| 심각도 기호 | `span.sevs > span.sev.must` `.sev.should` `.sev.info`. 숫자만 쓰면 `aria-label`에 뜻을 적는다 |
 | 고정폭 | `.mono`: 시각과 수치에만 |
 
 다이얼:
