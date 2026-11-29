@@ -104,4 +104,5 @@ pre { margin: 0; padding: 12px 14px; background: var(--tempo-void); border: 1px 
 .sev.must { --c: var(--err); } .sev.must::before { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: .72em; height: .72em; }
 .sev.should { --c: var(--warn); } .sev.should::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .sev.info { --c: var(--muted); } .sev.info::before { border-radius: 50%; }
+.sev.z { color: var(--faint); } .sev.z::before { opacity: .35; }
 .sevs { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
