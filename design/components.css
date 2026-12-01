@@ -56,7 +56,7 @@ svg.g .ar { fill: color-mix(in srgb, var(--ok) 13%, transparent); }
 .card.live .tl::before { background: var(--ok); box-shadow: var(--tempo-glow); }
 .tl li { position: relative; padding: 4px 0 10px; }
 .tl li::before { content: ""; position: absolute; left: -22px; top: 11px; width: 10px; height: 10px; border: 2px solid var(--muted); border-radius: 50%; background: var(--hole, var(--bg)); }
-.card.live .tl li::before { border-color: var(--ok); }
+.card.live .tl li:not(.fork)::before { border-color: var(--ok); }
 .tl li.fork::before { border-color: var(--err); border-radius: 2px; transform: rotate(45deg); }
 .tl time { margin-right: 8px; color: var(--accent); font-size: 12.5px; }
 .tl .x { color: var(--muted); font-size: 13px; }
