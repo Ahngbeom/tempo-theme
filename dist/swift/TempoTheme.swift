@@ -22,11 +22,11 @@ enum TempoTheme {
         drawer: rgb(0x241d16),
         seam: rgb(0x3a3026),
         paper: rgb(0xefe3cf),
-        dust: rgb(0xa8977f),
+        dust: rgb(0xb7a994),
         ash: rgb(0x9a8a73),
         brass: rgb(0xd79a45),
         thread: rgb(0x46f0a0),
-        signal: rgb(0xf5c84b),
+        signal: rgb(0xf3d749),
         branch: rgb(0xff6a45)
     )
 
@@ -36,11 +36,11 @@ enum TempoTheme {
         drawer: rgb(0x12211f),
         seam: rgb(0x1f3530),
         paper: rgb(0xdcf3e7),
-        dust: rgb(0x86ab9c),
+        dust: rgb(0x9bbaae),
         ash: rgb(0x7b9d90),
         brass: rgb(0xe8a33d),
         thread: rgb(0x46f0a0),
-        signal: rgb(0xf2c14a),
+        signal: rgb(0xf3dd49),
         branch: rgb(0xff5d3a)
     )
 

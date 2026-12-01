@@ -28,6 +28,37 @@ class Generate(unittest.TestCase):
         self.assertTrue(any("dust on void" in p for p in got), got)
         self.assertTrue(any("ansi4" in p for p in got), got)
 
+    def test_pair_tint_step_and_near_rules_are_reported(self):
+        saved = generate.TOKENS
+        try:
+            generate.TOKENS = copy.deepcopy(saved)
+            p = generate.TOKENS["variants"]["thread"]["primitive"]
+            p["signal"] = "#f2c14a"
+            p["dust"] = "#86ab9c"
+            generate.TOKENS["variants"]["thread"]["selection"] = "#6a8a80"
+            generate.TOKENS["tint"]["err-bg"] = ["branch", 60]
+            got = generate.problems()
+        finally:
+            generate.TOKENS = saved
+        for want in ("brass/signal 구분", "dust/ash 글자 단 간격", "paper on selection", "branch on err-bg"):
+            self.assertTrue(any(want in p for p in got), (want, got))
+
+    def test_mix_matches_css_color_mix(self):
+        self.assertEqual(generate.mix("#ffffff", "#000000", 50), "#808080")
+        self.assertEqual(generate.mix("#46f0a0", "#0b1615", 12), "#123026")
+
+    def test_element_styles_stay_inside_theme_scope(self):
+        import re
+        css = (ROOT / "design/components.css").read_text()
+        for key in generate.TOKENS["variants"]:
+            scope = next(l for l in css.splitlines() if l.startswith(":where("))
+            self.assertIn(f".tempo-{key}", scope, "변형마다 요소 범위 목록에 들어가야 한다")
+        for el in ("table", "th", "td", "button", "a", "pre", r"\*"):
+            bare = re.findall(rf"^{el}\s*[{{:,]", css, re.M)
+            self.assertEqual(bare, [], f"{el}은 :where(...) 범위 안에서만 칠한다")
+        bad = re.search(r"font:(?!\s*inherit\s*;)[^;]*\binherit\b", css)
+        self.assertIsNone(bad, f"font 축약형에 inherit를 섞으면 선언 전체가 버려진다: {bad and bad.group(0)}")
+
     def test_dist_matches_tokens(self):
         r = subprocess.run([sys.executable, str(ROOT / "generate.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)

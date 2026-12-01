@@ -14,32 +14,35 @@
 ## 색 쓰는 규칙
 
 - 바탕은 세 단이다: 화면 `--bg`, 카드 `--panel`, 눌린 칸·대기 배지 `--soft`. 경계선은 `--line`
-- 녹색 `--ok`(thread)는 지금 흐르는 것(동작 중·정상·실시간 그래프)에만 쓴다
+- 글자는 세 단이다: 본문 `--ink`, 보조 `--muted`, 가장 흐린 보조 `--faint`(꼬리말·자리표시·0건). 단 사이는 1.4:1 이상 벌어진다
+- 녹색 `--ok`(thread)는 지금 흐르는 것(동작 중·정상·실시간 그래프)에만 쓴다. 지난 기록은 녹색으로 칠하지 않는다
 - 틀 색 `--accent`(brass)는 탭 밑줄, 주 단추, 링크, 시계에 쓴다
-- 경고 `--warn`(signal)과 틀 색은 색상이 가깝다. 상태는 색만으로 나타내지 않고 모양을 함께 쓴다: 정상 ●, 경고 ▲, 오류 ◆, 대기 ○
-- 상태 배지 바탕은 `-bg` 짝(`--ok-bg` `--warn-bg` `--err-bg`)을 쓴다. 대기는 `--soft`
+- 경고 `--warn`(signal)은 노랑, 틀 색은 놋쇠·호박이다. 둘은 밝기로도 1.45:1 이상 떨어지지만 256색 터미널이나 작은 글자에서는 헷갈릴 수 있으니, 상태는 색만으로 나타내지 않고 모양을 함께 쓴다: 정상 ●, 경고 ▲, 오류 ◆, 대기 ○
+- 상태 배지 바탕은 `-bg` 짝(`--ok-bg` `--warn-bg` `--err-bg` `--info-bg`)을 쓴다. 대기는 `--soft`
 - 카드 왼쪽 띠로 흐름을 나타낸다: 흐르는 중은 `--ok`와 빛(`--tempo-glow`), 실패는 `--err`, 평상시는 `--line`
-- 본문색(`paper` `dust` `brass` `thread` `signal` `branch`)은 바탕 세 단 어디서나 4.5:1 이상이다. 새 조합을 만들면 `generate.py --check`로 확인한다
+- 글자색(`paper` `dust` `ash` `brass` `thread` `signal` `branch`)은 바탕 세 단 어디서나 4.5:1 이상이다. 배지 글자와 `-bg` 짝, 주 단추 글자, 선택 영역 위 `paper`·`dust`도 같은 기준이다. 새 조합을 만들면 `generate.py --check`로 확인한다
 
 ## 서체
 
-- 시스템 서체: `-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif`. 웹 글꼴을 내려받지 않는다
-- 고정폭(`"SF Mono", ui-monospace, Menlo, "D2Coding", monospace`, `tabular-nums`)은 시각과 수치에만 쓴다. 라벨에는 쓰지 않는다
-- 크기: 헤드라인 28/800, 구역 제목 20/800, 카드 제목 15/700, 본문 15/400 줄 간격 1.6, 보조 13/400
+- 시스템 서체 `--tempo-sans`(`-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif`). 웹 글꼴을 내려받지 않는다
+- 고정폭 `--tempo-mono`(`"SF Mono", ui-monospace, Menlo, "D2Coding", monospace`)는 `.mono`(`tabular-nums` 포함)로 시각과 수치에만 쓴다. 라벨에는 쓰지 않는다
+- 크기: 헤드라인 28/800 `.t-h1`, 구역 제목 20/800 `.t-h2`, 카드 제목 15/700 `.t-h3`, 본문 15/400 줄 간격 1.6, 보조 13/400 `.t-muted`
 - 한국어는 `word-break: keep-all`로 낱말 단위로 줄을 바꾼다
 
 ## 모양
 
-- 모서리: 카드 6px, 단추·입력 4px, 배지 999px
-- 그림자를 쓰지 않는다. 층은 바탕 단과 경계선으로 나눈다. 빛(`--tempo-glow`)은 흐르는 녹색에만 쓴다
-- 키보드 초점은 `outline: 2px solid var(--accent); outline-offset: 2px`
+- 모서리: 카드 6px `--tempo-r-card`, 단추·입력 4px `--tempo-r-control`, 배지 999px `--tempo-r-pill`
+- 그림자를 쓰지 않는다. 층은 바탕 단과 경계선으로 나눈다. 빛은 흐르는 녹색에만 쓴다: 상자는 `--tempo-glow`, SVG 선은 `drop-shadow(0 0 3px var(--tempo-glow-c))`
+- 키보드 초점은 링크·단추·입력 모두 `outline: 2px solid var(--accent); outline-offset: 2px`
+- 단추는 올라서면 한 단 밝아지고, 쓸 수 없으면 45% 불투명도로 흐려진다. 입력 칸 바탕은 `--bg`, 테두리는 `--line`
 
 ## 부품
 
 | 부품 | 규칙 |
 |---|---|
-| 갈래 시간선 (`.bt`) | 본선은 `--ok`와 빛, 갈래는 `--accent`, 잘린 갈래는 `--err` 점선과 ◆ 끝. 지금 위치에만 맥박 원을 둔다(동작 줄이기 설정이면 멈춤). 시각은 `--accent` 고정폭 |
+| 기록 시간선 (`.tl`) | 평소 선과 점은 `--line`·`--muted`. 흐르는 카드(`.card.live`) 안에서만 녹색과 빛을 낸다. 실패 줄(`li.fork`)은 `--err` ◆ |
+| 갈래 시간선 (`.bt`) | 글자를 줄이지 않도록 400px보다 좁으면 가로로 넘긴다. 본선은 `--ok`와 빛, 갈래는 `--accent`, 잘린 갈래는 `--err` 점선과 ◆ 끝. 지금 위치에만 맥박 원을 둔다(동작 줄이기 설정이면 멈춤). 시각은 `--accent` 고정폭 |
 | 계기 다이얼 (`.dial`) | `style="--v:0~100"` 하나로 호와 바늘이 같이 움직인다. 상태는 `.warn`·`.err`로 고르고, 수치 앞에 ● ▲ ◆ 기호를 꼭 붙인다 |
 | 도장 배지 (`.stamp`) | 승인·보류·반려처럼 확정된 결정에만 쓴다. 진행 중인 상태는 상태 배지(`.st`)로 나타낸다 |
-| 카운트다운 링 (`.ring`) | `style="--p:0~100"`(남은 몫) 하나로 그린다. 4분의 1 아래는 `.warn`, 넘기면 `.err`(빈 고리가 옅은 빨강, 숫자 빨강)와 `+` 붙은 숫자. 숫자는 고정폭 mm:ss |
+| 카운트다운 링 (`.ring`) | `style="--p:0~100"`(남은 몫) 하나로 그린다. 구멍은 놓인 바탕 `--hole`로 칠한다(`.card` 안은 `--panel`, 그 밖은 `--bg`). 4분의 1 아래는 `.warn`, 넘기면 `.err`(빈 고리가 옅은 빨강, 숫자 빨강)와 `+` 붙은 숫자. 숫자는 고정폭 mm:ss |
 | 심각도 기호 (`.sev`) | 꼭 고칠 것 ◆ `--err`, 고치길 권함 ▲ `--warn`, 참고 ● `--muted`. 0건은 `.z`로 흐리게 둔다. 이모지를 쓰지 않는다 |
