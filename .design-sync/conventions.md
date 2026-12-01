@@ -7,8 +7,8 @@ Tempo는 **토큰과 CSS 부품 클래스로 된 테마**다. React 컴포넌트
 1. `tokens.css`, `components/bundle.css` 순서로 링크한다. `components/bundle.js`는 빈 스크립트다.
 2. 변형을 고른다: `<html data-theme="tempo-ember">`(따뜻한 먹색 + 놋쇠) 또는 `data-theme="tempo-thread"`(푸른 검정 + 호박). 한 영역만 바꿀 때는 `class="tempo-thread"`를 쓴다.
    - 변형은 반드시 지정한다. 지정하지 않으면 `--ok-bg` `--warn-bg` `--err-bg` `--info-bg` `--tempo-glow`가 정의되지 않아서, 배지 바탕과 빛이 아무 경고 없이 사라진다. `components/bundle.css`만 링크했다면 변수가 하나도 정의되지 않는다.
-3. 밝은 테마는 없다. `body`에 `background: var(--bg); color: var(--ink)`를 직접 준다.
-4. `components/bundle.css`는 `table` `th` `td` `button` `a` `pre`와 `* { box-sizing: border-box }`도 테마 모양으로 칠한다. 새 클래스로 덮지 말고 그대로 쓴다.
+3. 밝은 테마는 없다. 변형을 고른 요소(`data-theme`이나 `.tempo-*`가 붙은 요소)에 바탕 `--bg`, 글자 `--ink`, 본문 서체 15/1.6이 자동으로 들어간다.
+4. `components/bundle.css`는 변형을 고른 영역 안의 `table` `th` `td` `button` `input` `select` `textarea` `a` `pre`, 초점 테두리, 선택 영역, `box-sizing`도 테마 모양으로 칠한다. 새 클래스로 덮지 말고 그대로 쓴다. 영역 밖은 건드리지 않는다.
 
 ## 토큰
 
@@ -20,7 +20,9 @@ Tempo는 **토큰과 CSS 부품 클래스로 된 테마**다. React 컴포넌트
 | 틀 색 | `--accent`: 탭 밑줄, 주 단추, 링크, 시계 |
 | 상태 | `--ok`(지금 흐르는 것만) `--warn` `--err` |
 | 상태 배지 바탕 | `--ok-bg` `--warn-bg` `--err-bg` `--info-bg`, 대기는 `--soft` |
-| 효과 | `--tempo-glow`(흐르는 녹색에만 쓰는 box-shadow), `--tempo-selection` |
+| 효과 | `--tempo-glow`(흐르는 녹색에만 쓰는 box-shadow), SVG 빛 색 `--tempo-glow-c`, `--tempo-selection` |
+| 서체 | `--tempo-sans`(본문) `--tempo-mono`(시각·수치) |
+| 모서리 | `--tempo-r-card`(6px) `--tempo-r-control`(4px) `--tempo-r-pill`(999px) |
 
 원색 `--tempo-<이름>`(`void` `archive` `drawer` `seam` `paper` `dust` `ash` `brass` `thread` `signal` `branch`)은 의미 토큰 뒤에 있는 값이다. 화면에서는 의미 토큰만 쓴다. 16진수 색을 직접 쓰지 않는다.
 
@@ -29,7 +31,8 @@ Tempo는 **토큰과 CSS 부품 클래스로 된 테마**다. React 컴포넌트
 | 부품 | 마크업 |
 |---|---|
 | 카드 | `section.card` + `h3`. 왼쪽 띠: `.live`(흐르는 중, 녹색 빛) `.fork`(실패) |
-| 상태 배지 | `span.st.ok` `.st.warn` `.st.err` `.st.idle`. 앞의 ● ▲ ◆ ○ 모양은 CSS가 그린다 |
+| 상태 배지 | `span.st.ok` `.st.warn` `.st.err` `.st.idle` `.st.info`. 앞의 ● ▲ ◆ ○ │ 모양은 CSS가 그린다 |
+| 글자 크기 | `.t-h1`(28/800) `.t-h2`(20/800) `.t-h3`(15/700) `.t-muted`(13, 보조색) `.t-num`(17, 틀 색 수치) |
 | 단추 | `div.btns > button`, 주 단추 `button.pri`, 위험 `button.danger` |
 | 큰 수치 | `div.big > b.mono + span` |
 | 기록 시간선 | `ol.tl > li > time.mono + span.x`, 실패 줄은 `li.fork` |
@@ -63,13 +66,12 @@ Tempo는 **토큰과 CSS 부품 클래스로 된 테마**다. React 컴포넌트
 
 ```html
 <html data-theme="tempo-thread">
-<body style="margin:0;padding:24px;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;word-break:keep-all">
-  <div style="position:relative;padding:16px 18px 16px 21px;background:var(--panel);border:1px solid var(--line);border-radius:6px">
-    <span style="position:absolute;inset:0 auto 0 0;width:3px;border-radius:6px 0 0 6px;background:var(--ok);box-shadow:var(--tempo-glow)"></span>
-    <h3 style="margin:0 0 10px;font-size:15px;font-weight:700">수집기</h3>
-    <span style="display:inline-flex;gap:6px;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ok);background:var(--ok-bg)">● 동작 중</span>
-    <span style="font-family:'SF Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--muted)">14:02:31</span>
-  </div>
+<body style="margin:0;padding:24px">
+  <section class="card live">
+    <h3>수집기</h3>
+    <span class="st ok">동작 중</span> <span class="mono t-muted">14:02:31</span>
+    <div class="btns"><button class="pri">다시 실행</button><button>로그 보기</button></div>
+  </section>
 </body>
 </html>
 ```

@@ -40,6 +40,11 @@ def xterm256(h):
     return min(cands, key=lambda k: sum((x - y) ** 2 for x, y in zip(cands[k], t)))
 
 
+def mix(a, b, pct):
+    """CSS color-mix(in srgb, a pct%, b)와 같은 값"""
+    return "#" + "".join(f"{round(x * pct / 100 + y * (100 - pct) / 100):02x}" for x, y in zip(rgb(a), rgb(b)))
+
+
 def palette(v):
     p = dict(v["primitive"])
     for i, h in enumerate(v["ansi"]):
@@ -70,12 +75,29 @@ def problems():
             r = contrast(h, p["void"])
             if r < need:
                 out.append(f"{key}: ansi{i} {h} on void {r:.2f} < {need}")
+        named = dict(p, selection=v["selection"])
+        for fg, bg, need in c["pairs"]:
+            r = contrast(named[fg], named[bg])
+            if r < need:
+                out.append(f"{key}: {fg} on {bg} {r:.2f} < {need}")
+        for name, (src, pct) in TOKENS["tint"].items():
+            r = contrast(p[src], mix(p[src], p["archive"], pct))
+            if r < c["tint_min"]:
+                out.append(f"{key}: {src} on {name} {r:.2f} < {c['tint_min']}")
+        for rule, word in (("steps", "글자 단 간격"), ("near", "구분")):
+            for a, b in c[rule]["pairs"]:
+                r = contrast(p[a], p[b])
+                if r < c[rule]["min"]:
+                    out.append(f"{key}: {a}/{b} {word} {r:.2f} < {c[rule]['min']}")
     return out
 
 
 # ---------------- 만들 파일 ----------------
 def css():
-    lines = ["/* tempo-theme: tokens.json에서 generate.py가 만든다. 고치지 말 것 */"]
+    lines = ["/* tempo-theme: tokens.json에서 generate.py가 만든다. 고치지 말 것 */", ":root {"]
+    lines.append("  " + " ".join(f"--tempo-{k}: {f};" for k, f in TOKENS["font"].items()))
+    lines.append("  " + " ".join(f"--tempo-r-{k}: {x};" for k, x in TOKENS["radius"].items()))
+    lines.append("}")
     for key, v in TOKENS["variants"].items():
         p = v["primitive"]
         lines.append(f':root[data-theme="tempo-{key}"], .tempo-{key} {{')
@@ -83,7 +105,8 @@ def css():
         lines.append("  " + " ".join(f"--tempo-{k}: {h};" for k, h in p.items()))
         lines.append("  " + " ".join(f"--{k}: var(--tempo-{n});" for k, n in TOKENS["semantic"].items()))
         lines.append("  " + " ".join(f"--{k}: color-mix(in srgb, var(--tempo-{n}) {pct}%, var(--tempo-archive));" for k, (n, pct) in TOKENS["tint"].items()))
-        lines.append(f"  --tempo-glow: 0 0 10px color-mix(in srgb, var(--tempo-thread) 45%, transparent); --tempo-selection: {v['selection']};")
+        lines.append("  --tempo-glow-c: color-mix(in srgb, var(--tempo-thread) 45%, transparent); --tempo-glow: 0 0 10px var(--tempo-glow-c);"
+                     f" --tempo-selection: {v['selection']};")
         lines.append("}")
     return "\n".join(lines) + "\n"
 
@@ -146,7 +169,8 @@ def obsidian(v):
     m = {"background-primary": p["void"], "background-primary-alt": p["archive"], "background-secondary": p["archive"],
          "background-secondary-alt": p["drawer"], "background-modifier-border": p["seam"], "background-modifier-hover": p["drawer"],
          "text-normal": p["paper"], "text-muted": p["dust"], "text-faint": p["ash"], "text-accent": p["brass"],
-         "text-accent-hover": a[11], "interactive-accent": p["brass"], "interactive-accent-hover": a[11],
+         "text-accent-hover": mix(p["brass"], p["paper"], 65), "interactive-accent": p["brass"],
+         "interactive-accent-hover": mix(p["brass"], p["paper"], 65),
          "text-on-accent": p["void"], "text-selection": v["selection"], "text-highlight-bg": f"{p['signal']}33",
          "text-error": p["branch"], "text-success": p["thread"], "text-warning": p["signal"],
          "color-red": p["branch"], "color-green": p["thread"], "color-yellow": p["signal"], "color-orange": p["brass"],
